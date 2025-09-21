@@ -1,0 +1,32 @@
+Algorithme AnalysePhrase
+Variables
+    c : caractère
+    longueur, nbMots, nbVoyelles : entier
+
+Début
+    longueur ← 0
+    nbMots ← 1          // au moins un mot avant le point
+    nbVoyelles ← 0
+
+    Lire c
+    TANTQUE c <> '.' FAIRE
+        longueur ← longueur + 1
+
+        // Test si voyelle
+        SI c = 'a' OU c = 'e' OU c = 'i' OU c = 'o' OU c = 'u' OU c = 'y'
+           OU c = 'A' OU c = 'E' OU c = 'I' OU c = 'O' OU c = 'U' OU c = 'Y' ALORS
+              nbVoyelles ← nbVoyelles + 1
+        FINSI
+
+        // Test si espace → nouveau mot
+        SI c = ' ' ALORS
+            nbMots ← nbMots + 1
+        FINSI
+
+        Lire c
+    FIN TANTQUE
+
+    Écrire "Longueur de la phrase : ", longueur
+    Écrire "Nombre de mots : ", nbMots
+    Écrire "Nombre de voyelles : ", nbVoyelles
+Fin
